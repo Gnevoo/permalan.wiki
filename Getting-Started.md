@@ -7,8 +7,8 @@
 
 ## 1. Install PermaLAN
 
-1. Install Fabric or NeoForge for 1.21.1. On Fabric also install Fabric API and Fabric Language Kotlin.
-2. Put the PermaLAN `.jar` in your Minecraft `mods` folder.
+1. Install Fabric or NeoForge for 1.21.1. On Fabric also install Fabric API and Fabric Language Kotlin; on NeoForge, Kotlin for Forge.
+2. Download PermaLAN from [Modrinth](https://modrinth.com/mod/permalan), [CurseForge](https://www.curseforge.com/minecraft/mc-mods/permalan) or [GitHub Releases](https://github.com/Gnevoo/permalan/releases) and put the `.jar` in your Minecraft `mods` folder.
 3. Optional: install **e4mc**. It is only used as a fallback connection when the host also has it installed.
 
 ## 2. Make your world permanent
