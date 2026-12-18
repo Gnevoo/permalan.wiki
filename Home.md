@@ -1,6 +1,6 @@
 # PermaLAN
 
-**PermaLAN** is a Minecraft mod for **Fabric** and **NeoForge** (Minecraft Java Edition 1.21.1) that turns a singleplayer world into a permanent world your friends can join any time. The world is stored in your own cloud — Dropbox, Google Drive through a small Apps Script bridge you deploy, or any S3-compatible bucket such as Cloudflare R2 — and it is hosted by whoever is playing at that moment. When the host leaves, the world is uploaded and another online player takes over. Friends never exchange IPs: they join with a single invite code that starts with `permalan1:`.
+**PermaLAN** is a Minecraft mod for **Fabric** and **NeoForge** (Minecraft Java Edition 1.21.1 to 26.4.1) that turns a singleplayer world into a permanent world your friends can join any time. The world is stored in your own cloud — Dropbox, Google Drive through a small Apps Script bridge you deploy, or any S3-compatible bucket such as Cloudflare R2 — or spread over several of them, and it is hosted by whoever is playing at that moment. When the host leaves, the world is uploaded and another online player takes over. Friends never exchange IPs: they join with a single invite code that starts with `permalan1:`.
 
 ## How a session looks
 
@@ -20,9 +20,9 @@ Whoever is playing hosts the world. While playing, only changed chunks are uploa
 | Page | What it covers |
 |---|---|
 | [Getting Started](Getting-Started) | Install the mod, make a world permanent, connect a cloud and invite friends |
-| [Cloud Providers](Cloud-Providers) | Dropbox, Google Drive and S3/R2: what each needs and how to connect it |
+| [Cloud Providers](Cloud-Providers) | Dropbox, Google Drive and S3/R2: what each needs, how to connect it, several clouds per world and moving a world |
 | [How It Works](How-It-Works) | Components and the life of a host session |
-| [Connecting](Connecting) | Connection order: direct routes, P2P hole punching, e4mc |
+| [Connecting](Connecting) | Connection order: direct routes, P2P hole punching with the relay fallback, e4mc |
 | [Lease and Handoff](Lease-and-Handoff) | Who hosts, crash recovery and how the next host is chosen |
 | [Storage Format](Storage-Format) | Chunks, packs, manifests, compression, compaction and cloud retention |
 | [World Settings](World-Settings) | Every world setting and server appearance |
@@ -35,4 +35,5 @@ Whoever is playing hosts the world. While playing, only changed chunks are uploa
 
 - Source code: <https://github.com/Gnevoo/permalan>
 - Setup guide with screenshots: [docs/GUIDE.md](https://github.com/Gnevoo/permalan/blob/main/docs/GUIDE.md)
+- Questions and bug reports: [issues](https://github.com/Gnevoo/permalan/issues) or Discord **lex05**
 - License: MIT © 2026 Gnevoo

@@ -26,7 +26,11 @@ Purely visual or optional mods (Sodium, Iris, Mod Menu, Krypton…) do not count
 
 ### How much cloud space does it need?
 
-Only changed chunks are uploaded, identical chunks are stored once, and old snapshots are pruned automatically (the newest one of each hour for 48 hours and of each day for 14 days). Distant Horizons LOD files are never uploaded. Your provider's limits and the free space left are shown in the **PermaLAN** panel.
+Only changed chunks are uploaded, identical chunks are stored once, and old snapshots are pruned automatically (the newest one of each hour for 48 hours and of each day for 14 days). Distant Horizons LOD files are never uploaded. Your provider's limits and the free space left are shown in the **PermaLAN** panel. If one account runs short, [add another cloud](Cloud-Providers#several-clouds-per-world) to the world.
+
+### My friend and I can't connect directly. Can we still play?
+
+Yes. When hole punching can't get through your networks, PermaLAN plays through an encrypted relay and keeps trying to switch to a direct path. The relay is a bit slower when loading new terrain. See [Connecting](Connecting#the-relay-fallback).
 
 ### Can I go back to an older version of the world?
 

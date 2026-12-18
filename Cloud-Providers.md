@@ -58,6 +58,16 @@ PermaLAN uses `If-Match` and `If-None-Match: *` for compare-and-swap on the leas
 4. In the mod's S3 screen, enter the account ID (or the endpoint URL), leave the region as `auto`, and fill in the bucket, access key ID and secret access key. A prefix is optional.
 5. Click **Test and save**. On success the status confirms that the bucket supports conditional writes.
 
+## Several clouds per world
+
+A world can use more than one cloud account. Open the world's settings → **Clouds for more space…**:
+
+- **Add a cloud** to add up free space. New packs go to the cloud with the most free space; the main cloud keeps the lease, settings and manifests. The list is stored as `volumes.json` in the main cloud, so every player finds the extra clouds without new invites.
+- **Remove a cloud** moves its packs back to the other clouds first, then forgets it.
+- **Move world** changes the world's main cloud. The move happens the next time you open the world, before friends can join. The old cloud keeps a copy plus a `moved.json` note, so old invites (and players who already know the world) follow it to the new cloud.
+
+Adding space is not a backup: if one of the clouds loses access, the world is incomplete. Every player needs PermaLAN 1.2.0 or newer to play a world that uses several clouds. The world's old main cloud cannot be added back as an extra cloud, so the copy it keeps is never deleted by mistake.
+
 ## Tips
 
 - Ideally, use a cloud account made just for PermaLAN (see [Security and Privacy](Security-and-Privacy)).
