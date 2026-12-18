@@ -10,7 +10,7 @@ Only one player hosts the world at a time. PermaLAN enforces this with a **lease
 | `head` | Cloud path of the newest manifest (the current world state) |
 | `holder` | Who holds the lease (installation id and player name) |
 | `state` | `STARTING`, `HOSTING`, `HANDOFF` or `IDLE` |
-| `transports` | Routes guests can try (direct, P2P, e4mc) |
+| `transports` | Routes guests can try (direct, P2P) |
 | `heartbeatMillis` | Last heartbeat, in the cloud server's time |
 | `startPhase`, `startProgress` | While starting: `downloading`, `confirming` or `opening`, shown to waiting guests |
 

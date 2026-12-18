@@ -38,7 +38,6 @@ PermaLAN runs no server of its own and collects no telemetry. The only third par
 | **iroh relay** (n0's public relays, or your own with `-Dpermalan.relays`) | While hosting, and when joining over P2P | Your IP address, the relay key the mod generated for you, and encrypted packets; nothing readable |
 | **STUN servers** `stun.cloudflare.com:3478` and `stun.l.google.com:19302` | P2P connections | Your public UDP address, used to find connection candidates |
 | **Mojang** | Skins | Skin lookups for premium account names, done by the host only |
-| **e4mc** | Only if the host has the e4mc mod installed | An extra connection route |
 
 If the relay or ntfy.sh is unreachable, nothing breaks: the same encrypted join request also travels through your cloud folder.
 

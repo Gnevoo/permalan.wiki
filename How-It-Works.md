@@ -44,7 +44,6 @@ flowchart LR
 | iroh relay | Delivers the P2P join request in milliseconds and carries the game, end-to-end encrypted, when no direct path opens |
 | ntfy.sh (optional) | Instant, encrypted delivery of the P2P join request from guest to host; the cloud folder is the fallback |
 | STUN servers | Tell each side its public UDP address so P2P hole punching can work |
-| e4mc (optional) | Extra connection path, only when the host has the e4mc mod installed |
 | Mojang | Skins: the host downloads them and sends them to clients |
 
 ### What lives in the cloud
@@ -77,7 +76,7 @@ sequenceDiagram
     H->>C: Publish routes and heartbeat (state HOSTING)
     G->>C: Read lease: routes and state
     G->>T: P2P join request (relay, ntfy or cloud) and hole punching
-    G->>H: Connect: direct route, P2P (direct or via relay) or e4mc
+    G->>H: Connect: direct route or P2P (direct or via relay)
     loop Every 5, 10 or 15 min (world setting)
         H->>C: Upload changed chunks: new packs, new manifest
         H->>C: Commit head with CAS (epoch check)
@@ -89,7 +88,7 @@ sequenceDiagram
 1. **Claim.** The player who starts the world claims the lease before downloading anything, bumping the epoch. While downloading, confirming mods and opening, the claim is kept alive and the start phase is published so guests see what the host is doing.
 2. **Download.** Only packs missing from the local cache are downloaded; if the local copy is already at the cloud head, the download is skipped.
 3. **Settings.** The host reads `settings.json` and applies it (online/offline mode, whitelist, difficulty, default game mode, PvP, commands for players) before players can join.
-4. **Open and publish.** The world is opened and the host publishes its routes: direct ones (LAN, UPnP), a P2P offer that names the host's relay, and e4mc if installed. The host stays connected to the closest relay while hosting.
+4. **Open and publish.** The world is opened and the host publishes its routes: direct ones (LAN, UPnP), and a P2P offer that names the host's relay. The host stays connected to the closest relay while hosting.
 5. **Play.** A heartbeat refreshes the lease every 30 s. Every 5, 10 or 15 minutes (and immediately when the world session starts) the host uploads changed chunks as new packs plus a new manifest, then commits the new head only if it still holds the lease at the current epoch.
 6. **Exit.** The host uploads the final snapshot, then releases the lease. If players are still online, the [handoff](Lease-and-Handoff) election picks the next host.
 

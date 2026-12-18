@@ -17,9 +17,7 @@ flowchart TD
     E -->|"answers within 2.5 s"| OK["Connect to the host"]
     E -->|"no answer"| F{"Route 2: P2P<br/>hole punching + relay"}
     F -->|"direct or relay path<br/>confirmed within 15 s"| OK
-    F -->|"fails"| G{"Route 3: e4mc"}
-    G -->|"host has e4mc"| OK
-    G -->|"not available"| X["Host is online but unreachable"]
+    F -->|"fails"| X["Host is online but unreachable"]
 ```
 
 ### Route 1: direct
@@ -52,10 +50,6 @@ Some networks never let hole punching through (symmetric NATs, CGNAT, strict fir
 
 You can run your own relay ([iroh-relay](https://github.com/n0-computer/iroh/tree/main/iroh-relay), MIT/Apache) and point PermaLAN at it with `-Dpermalan.relays`.
 
-### Route 3: e4mc
-
-Only if the host has the **e4mc** mod installed: the host publishes its `*.e4mc.link` address and the guest connects to it. It is tried when neither direct nor P2P worked.
-
 ## The P2P join request
 
 To start punching, the guest must tell the host its candidates and keys. The request goes **guest → host** through every available path at once:
@@ -82,7 +76,7 @@ These Java system properties (add them to the instance's JVM arguments) change w
 
 | Property (example) | Effect |
 |---|---|
-| `-Dpermalan.transports=e4mc,p2p` | A joining guest only tries these transport types |
+| `-Dpermalan.transports=p2p` | A joining guest only tries these transport types |
 | `-Dpermalan.host.transports=p2p` | A host only publishes these transport types |
 | `-Dpermalan.uploadIntervalSeconds=60` | Periodic upload every N seconds (minimum 30) |
 | `-Dpermalan.ntfy.base=https://ntfy.example.org` | Use your own ntfy server for P2P signaling (empty string disables ntfy) |

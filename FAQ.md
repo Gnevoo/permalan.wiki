@@ -22,7 +22,7 @@ All players need PermaLAN and the world's mods. Before joining, your mod list is
 - A different version of a world mod warns you; you can continue anyway.
 - An extra content mod warns you when you are about to host, because from then on everyone needs it.
 
-Purely visual or optional mods (Sodium, Iris, Mod Menu, Krypton…) do not count.
+Purely visual or optional mods (Sodium, Iris, Mod Menu, Lithium…) do not count.
 
 ### How much cloud space does it need?
 
