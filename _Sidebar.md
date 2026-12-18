@@ -18,4 +18,4 @@
 - [Source code](https://github.com/Gnevoo/permalan)
 - [Setup guide](https://github.com/Gnevoo/permalan/blob/main/docs/GUIDE.md)
 - [Report a bug](https://github.com/Gnevoo/permalan/issues)
-- Discord: **lex05**
+- Discord: [**lex05**](https://discord.com/users/461604931489628164)

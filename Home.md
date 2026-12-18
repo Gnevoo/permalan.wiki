@@ -35,5 +35,5 @@ Whoever is playing hosts the world. While playing, only changed chunks are uploa
 
 - Source code: <https://github.com/Gnevoo/permalan>
 - Setup guide with screenshots: [docs/GUIDE.md](https://github.com/Gnevoo/permalan/blob/main/docs/GUIDE.md)
-- Questions and bug reports: [issues](https://github.com/Gnevoo/permalan/issues) or Discord **lex05**
+- Questions and bug reports: [issues](https://github.com/Gnevoo/permalan/issues) or Discord [**lex05**](https://discord.com/users/461604931489628164)
 - License: MIT © 2026 Gnevoo
