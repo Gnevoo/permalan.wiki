@@ -45,6 +45,7 @@ Some networks never let hole punching through (symmetric NATs, CGNAT, strict fir
 - While hosting, the host connects to the closest of n0's free public relays (Europe, US East, US West, Asia-Pacific) and names it in its P2P offer.
 - The guest connects to the same relay. The P2P session starts on whichever path answers first: a direct one, or the relay.
 - Everything through the relay is the same end-to-end encrypted P2P traffic; the relay only forwards packets between two public keys.
+- The relay carries about 100 KB/s per player. PermaLAN keeps very little data waiting in front of it, so the ping stays around the relay's own latency (typically 0.1 s) and only rises to a few tenths of a second while new terrain loads. `/ping` shows the round trip measured at that moment.
 - While on the relay, the session keeps trying to punch a direct path (every 60 s) and moves to it as soon as one works. If a direct path goes silent, the session falls back to the relay without dropping the game.
 - n0's public relays are meant for hobby use and are rate-limited (around 1 Mbit/s per player). PermaLAN paces relay traffic below that limit, so the game stays smooth but loading new terrain is slower than on a direct path. The status screen shows the relay and whether it is busy, and each player's path ("direct P2P (LAN)" or "P2P via relay").
 

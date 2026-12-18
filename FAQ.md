@@ -36,6 +36,10 @@ Yes. When hole punching can't get through your networks, PermaLAN plays through 
 
 There is no screen to load an old cloud snapshot. The mod does keep older snapshots in the cloud for a while (see previous answer), and when a download replaces your local world, the previous local copy goes to **PermaLAN backups**, where you can recover it as a Singleplayer world. See [Backups](Backups).
 
+### Does it work with Simple Voice Chat?
+
+Yes, on every connection path. Install Simple Voice Chat on the host and on every guest who wants voice. When the host has it, PermaLAN carries the voice packets inside the encrypted P2P session (direct or through the relay), and over UPnP it also opens the voice UDP port on the router. Nothing to configure.
+
 ### Does it work with Distant Horizons?
 
 Yes. Distant Horizons LOD cache files are not uploaded to the cloud: they stay local and are left out of every snapshot.

@@ -1,6 +1,6 @@
 # PermaLAN
 
-**PermaLAN** is a Minecraft mod for **Fabric** and **NeoForge** (Minecraft Java Edition 1.21.1 to 26.4.1) that turns a singleplayer world into a permanent world your friends can join any time. The world is stored in your own cloud — Dropbox, Google Drive through a small Apps Script bridge you deploy, or any S3-compatible bucket such as Cloudflare R2 — or spread over several of them, and it is hosted by whoever is playing at that moment. When the host leaves, the world is uploaded and another online player takes over. Friends never exchange IPs: they join with a single invite code that starts with `permalan1:`.
+**PermaLAN** is a Minecraft mod for **Fabric** and **NeoForge** (Minecraft Java Edition 1.20.1 to 26.4.1) that turns a singleplayer world into a permanent world your friends can join any time. The world is stored in your own cloud — Dropbox, Google Drive through a small Apps Script bridge you deploy, or any S3-compatible bucket such as Cloudflare R2 — or spread over several of them, and it is hosted by whoever is playing at that moment. When the host leaves, the world is uploaded and another online player takes over. Friends never exchange IPs: they join with a single invite code that starts with `permalan1:`.
 
 ## How a session looks
 

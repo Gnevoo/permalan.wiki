@@ -1,6 +1,6 @@
 ## Requirements
 
-- Minecraft Java Edition 1.21.1 and Java 21.
+- Minecraft Java Edition 1.20.1 (Fabric only), 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 or 26.4.1 (NeoForge up to 26.3). Java 17 for 1.20.1, Java 21 for 1.21.x, Java 25 for 26.x; the launcher usually provides it.
 - **Fabric**: Fabric Loader 0.16 or newer, Fabric API and Fabric Language Kotlin. Or **NeoForge** (nothing else is needed).
 - Every player needs PermaLAN and the same world mods.
 - A cloud to store the world: Dropbox, Google Drive, or any S3-compatible bucket such as Cloudflare R2, Backblaze B2 or MinIO.
