@@ -2,15 +2,15 @@ PermaLAN **1.3.0** is a **client-side only** mod: only the players need it (it w
 
 ## Supported Minecraft versions
 
-| Minecraft | Fabric | NeoForge | Java |
-|---|---|---|---|
-| 1.20.1 (`1.20`–`1.20.1`) | Yes | — | Java 17 |
-| 1.21.1 (`1.21`–`1.21.1`) | Yes | Yes | Java 21 |
-| 1.21.11 | Yes | Yes | Java 21 |
-| 26.1.2 | Yes | Yes | Java 25 |
-| 26.2 | Yes | Yes | Java 25 |
-| 26.3 | Yes | Yes | Java 25 |
-| 26.4.1 | Yes | — | Java 25 |
+| Minecraft | Fabric | NeoForge | Forge | Java |
+|---|---|---|---|---|
+| 1.20.1 (`1.20`–`1.20.1`) | Yes | — | Yes | Java 17 |
+| 1.21.1 (`1.21`–`1.21.1`) | Yes | Yes | — | Java 21 |
+| 1.21.11 | Yes | Yes | — | Java 21 |
+| 26.1.2 | Yes | Yes | — | Java 25 |
+| 26.2 | Yes | Yes | — | Java 25 |
+| 26.3 | Yes | Yes | — | Java 25 |
+| 26.4.1 | Yes | — | — | Java 25 |
 
 The Minecraft launcher normally supplies the required Java version.
 
@@ -20,6 +20,7 @@ The Minecraft launcher normally supplies the required Java version.
 |---|---|
 | **Fabric** | Fabric Loader **0.16.0 or newer**, **Fabric API**, **Fabric Language Kotlin**, and **Hopline 1.0.0 or newer** |
 | **NeoForge** | **Kotlin for Forge** (`[5,)`) and **Hopline 1.0.0 or newer** (`[1.0.0,2)`) |
+| **Forge (1.20.1)** | **Kotlin for Forge 4.13.0 or newer** and **Hopline 1.1.1 or newer** (`[1.1.1,2)`) |
 
 If Hopline is missing, the loader shows its standard missing-dependency screen before launching the game. Download Hopline from [Modrinth](https://modrinth.com/mod/hopline) or [GitHub Releases](https://github.com/Gnevoo/hopline/releases).
 
@@ -65,7 +66,7 @@ PermaLAN stores the world's mod list in `worlds/<cloudId>/mods.json` (fields: `v
 1. **System and internal entries are dropped:** `java`, `minecraft`, `fabricloader`, `mixinextras`, `neoforge`, and split `fabric-*` module jars other than `fabric-api` and `fabric-language-kotlin`.
 2. **Client-only and optional mods are ignored (fixed in 1.3.0):**
    - A built-in list covers common client/optional/performance mods (such as `hopline`, `krypton`, `sodium`, `iris`, `embeddium`, `oculus`, `rubidium`, `modmenu`, minimaps like Xaero's/JourneyMap/VoxelMap, HUD/UI mods like JEI/REI/EMI/Jade/WTHIT, `distanthorizons`, `voicechat`, `dreamsmenu`, `ferritecore`, `lithium`, `modernfix`, `c2me`, `cloth-config`, `yet_another_config_lib_v3`, and others).
-   - **Automatic loader detection:** on Fabric, mods declaring `"environment": "client"` are detected automatically; on NeoForge, mods whose `displayTest` is `IGNORE_ALL_VERSION` or `IGNORE_SERVER_VERSION` are detected automatically. Detected client-only ids are also recorded in `mods.json` under `client` and never compared.
+   - **Automatic loader detection:** on Fabric, mods declaring `"environment": "client"` are detected automatically; on NeoForge, mods whose `displayTest` is `IGNORE_ALL_VERSION` or `IGNORE_SERVER_VERSION` are detected automatically. On Forge 1.20.1, mods whose `displayTest` is `IGNORE_SERVER_VERSION` (or similar client-only markers) are detected the same way as on NeoForge. Detected client-only ids are also recorded in `mods.json` under `client` and never compared.
    - On Fabric, nested (jar-in-jar) mods are also excluded from mismatch comparisons.
 3. **Verdict:**
    - **Missing mod** (in `mods.json`, absent locally) → **blocks joining and blocks hosting** so modded content is not deleted. When hosting, you can optionally choose **Remove these mods…**, which saves a backup zip first (if the backup fails, nothing is removed) and removes them from `mods.json`.

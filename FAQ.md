@@ -1,6 +1,6 @@
 ### Why do I need to install Hopline too?
 
-Starting in **PermaLAN 1.3.0**, the connection layer (LAN, UPnP, P2P hole punching, relays, `hop1:` invites, identities, passwords, skins, and `/ping`) moved into a separate required mod, **[Hopline](https://github.com/Gnevoo/hopline)** (`>= 1.0.0`). Install **PermaLAN + Hopline** (+ Fabric API and Fabric Language Kotlin on Fabric, or Kotlin for Forge on NeoForge). If you only want to play while the host is online without cloud storage, you can use Hopline by itself.
+Starting in **PermaLAN 1.3.0**, the connection layer (LAN, UPnP, P2P hole punching, relays, `hop1:` invites, identities, passwords, skins, and `/ping`) moved into a separate required mod, **[Hopline](https://github.com/Gnevoo/hopline)** (`>= 1.0.0`). Install **PermaLAN + Hopline** (+ Fabric API and Fabric Language Kotlin on Fabric, Kotlin for Forge on NeoForge, or Kotlin for Forge 4.13.0+ on Forge 1.20.1). If you only want to play while the host is online without cloud storage, you can use Hopline by itself.
 
 ### Do my existing 1.2.x worlds and invites keep working in 1.3.0?
 
@@ -42,7 +42,7 @@ All players need PermaLAN, Hopline, and the world's content mods. Before joining
 - **Different version:** warns, and lets you continue anyway.
 - **Extra content mod when hosting:** warns, because from then on everyone will need it.
 
-Since 1.3.0, **client-side mods** (minimaps, shaders, HUD mods, etc.) are automatically detected from Fabric (`environment: client`) and NeoForge (`displayTest`) in addition to the built-in list, and are never counted as mismatches. See [Requirements and Compatibility](Requirements-and-Compatibility#how-the-mod-list-check-works).
+Since 1.3.0, **client-side mods** (minimaps, shaders, HUD mods, etc.) are automatically detected from Fabric (`environment: client`), NeoForge (`displayTest`), and Forge 1.20.1 (`displayTest`) in addition to the built-in list, and are never counted as mismatches. See [Requirements and Compatibility](Requirements-and-Compatibility#how-the-mod-list-check-works).
 
 ### Can I turn a permanent world back into a normal singleplayer world?
 

@@ -3,6 +3,7 @@
 - **PermaLAN 1.3.0** + **Hopline 1.0.0 or newer** (required separate mod)
 - **Fabric:** Minecraft 1.20.1, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, or 26.4.1 — Fabric Loader `>= 0.16.0`, Fabric API, and Fabric Language Kotlin
 - **NeoForge:** Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, or 26.3 — Kotlin for Forge
+- **Forge (1.20.1):** Kotlin for Forge 4.13.0 or newer, and Hopline 1.1.1 or newer (`[1.1.1,2)`)
 - **Java:** 17 (1.20.1), 21 (1.21.x), or 25 (26.x)
 - A cloud account: **Google Drive** (one-click, per-friend accounts, or Apps Script), **Dropbox**, or an **S3-compatible** bucket (Cloudflare R2, Backblaze B2, MinIO…)
 
@@ -10,8 +11,8 @@ Full details and modpack notes: [Requirements and Compatibility](Requirements-an
 
 ## 1. Install PermaLAN and Hopline
 
-1. Install Fabric or NeoForge for your Minecraft version.
-2. Put **both** `.jar` files in your Minecraft `mods` folder (along with Fabric API + Fabric Language Kotlin on Fabric, or Kotlin for Forge on NeoForge):
+1. Install Fabric, NeoForge, or Forge (1.20.1 only) for your Minecraft version.
+2. Put **both** `.jar` files in your Minecraft `mods` folder (along with Fabric API + Fabric Language Kotlin on Fabric, Kotlin for Forge on NeoForge, or Kotlin for Forge 4.13.0+ on Forge 1.20.1):
    - **PermaLAN:** [Modrinth](https://modrinth.com/mod/permalan) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/permalan) · [GitHub Releases](https://github.com/Gnevoo/permalan/releases)
    - **Hopline** (`>= 1.0.0`): [Modrinth](https://modrinth.com/mod/hopline) · [GitHub Releases](https://github.com/Gnevoo/hopline/releases)
 
