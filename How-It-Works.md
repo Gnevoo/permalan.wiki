@@ -1,14 +1,14 @@
-PermaLAN has no central server. Every player runs the mod inside Minecraft; the shared state lives in a folder in your cloud storage (the world's **main cloud**, optionally helped by extra clouds), and the main cloud's conditional writes (compare-and-swap) are the only authority on who is hosting. Players reach the host directly whenever the network allows it, and through an encrypted relay when it does not.
+PermaLAN has no central server that runs the game world or coordinates who hosts. Every player runs **PermaLAN + Hopline** inside Minecraft; the shared state lives in a folder in your cloud storage (the world's **main cloud**, optionally helped by extra clouds), and the main cloud's compare-and-swap writes are the only authority on who is hosting. **[Hopline](https://github.com/Gnevoo/hopline/wiki)** handles connecting players to the host (LAN, UPnP, P2P hole punching, and encrypted relay fallback), plus player identities, optional passwords, skins, and `/ping`.
 
 ## Components
 
 ```mermaid
 flowchart LR
-    subgraph clients["Players' computers: Minecraft + PermaLAN"]
+    subgraph clients["Players' computers: Minecraft + PermaLAN + Hopline"]
         H["Host: plays the world,<br/>uploads changes, holds the lease"]
-        G["Guest: joins with the invite"]
+        G["Guest: joins with permalan1: invite"]
     end
-    subgraph cloud["Your cloud folder: Dropbox, Google Drive or S3/R2"]
+    subgraph cloud["Your cloud storage: Google Drive, Dropbox, or S3/R2"]
         L["lease.json: holder, epoch, head, routes"]
         S["settings.json, mods.json,<br/>identities.json, skins, icon"]
         M["manifests/ and packs/: world data"]
@@ -16,46 +16,47 @@ flowchart LR
         V["volumes.json: extra clouds"]
     end
     EX["Extra clouds (optional)<br/>more packs/"]
-    RL["iroh relay (n0 public relays)<br/>signaling + fallback data path"]
-    NT["ntfy.sh (optional)<br/>encrypted P2P signaling"]
-    ST["STUN servers<br/>stun.cloudflare.com:3478<br/>stun.l.google.com:19302"]
+    BR["Google Drive broker (gdrive/gboxes only)<br/>OAuth exchange & token refresh"]
+    HP["Hopline networking<br/>(STUN, iroh relays, optional ntfy.sh)"]
 
     H -->|"CAS writes, heartbeats, uploads"| L
     H -->|"new packs go to the cloud<br/>with the most free space"| EX
     G -->|"download packs"| EX
-    H <-.->|"stays connected while hosting"| RL
-    G <-.->|"join request; game traffic<br/>if no direct path"| RL
     H --> M
     H --> S
     G -->|"read lease"| L
     G -->|"download packs"| M
-    G -.->|"P2P join request"| NT
-    NT -.-> H
+    H <-.->|"OAuth token refresh only"| BR
+    G <-.->|"direct/P2P/relay via Hopline"| HP
+    H <-.->|"stays connected while hosting"| HP
     G -.->|"fallback: request file"| X
-    H -.->|"STUN queries"| ST
-    G -.->|"STUN queries"| ST
 ```
 
 | Component | Role |
 |---|---|
-| Minecraft client with PermaLAN | Runs the integrated server, builds and uploads snapshots, holds or claims the lease, runs the handoff election |
-| Your cloud folder (main cloud) | Single source of truth: lease, settings, manifests, packs, handoff candidates, P2P requests, the list of extra clouds |
-| Extra clouds (optional) | More accounts added to the world to add up free space; they only hold packs |
-| iroh relay | Delivers the P2P join request in milliseconds and carries the game, end-to-end encrypted, when no direct path opens |
-| ntfy.sh (optional) | Instant, encrypted delivery of the P2P join request from guest to host; the cloud folder is the fallback |
-| STUN servers | Tell each side its public UDP address so P2P hole punching can work |
-| Mojang | Skins: the host downloads them and sends them to clients |
+| Minecraft client with **PermaLAN** | Builds and uploads snapshots, holds or claims the lease, runs the handoff election, manages world settings, backups, and cloud providers |
+| **Hopline** (required companion mod) | Connects players (LAN, UPnP, P2P hole punching, iroh relays, ntfy signaling), handles `hop1:` invites (and invite scheme registration for `permalan1:`), player identities, optional passwords, skins, `/ping`, voice chat transport, and daily update checks. See the [Hopline wiki](https://github.com/Gnevoo/hopline/wiki). |
+| Your cloud storage (main cloud) | Single source of truth: lease, settings, manifests, packs, handoff candidates, cloud-fallback P2P requests, extra cloud list |
+| Extra clouds (optional) | Additional accounts added to spread packs across free space |
+| Google Drive sign-in broker *(only for `gdrive` / `gboxes`)* | Handles OAuth code exchange and token refresh so no client secret is shipped in the mod; never sees world data. See [Google Drive](Google-Drive). |
+| Mojang | Skin lookups for premium account names (done by the host only, via Hopline) |
 
 ### What lives in the cloud
 
-Everything for a world sits under `worlds/<cloudId>/`:
+In standard folder-based providers (**Dropbox**, **S3/R2**, **Google Drive one-click `gdrive`**, and **Apps Script `gscript`**), everything sits under `worlds/<cloudId>/`:
 
-- `lease.json` — who hosts, the epoch, the head manifest, published routes, heartbeat and start phase.
-- `settings.json` — the [world settings](World-Settings); `mods.json` — the world's mod list; `identities.json` — one stable identity per player and their password public keys; `skins.json`, `skins/` and `icon.png` — skins and server appearance.
+- `lease.json` — who hosts, epoch, head manifest, published routes, heartbeat, and start/closing phase.
+- `settings.json` — the [world settings](World-Settings).
+- `mods.json` — the world's mod list (plus optional `nested` and detected `client` lists).
+- `identities.json` — stable player identities and password public keys (managed by Hopline using `cloudId` as the auth domain).
+- `skins.json`, `skins/` and `icon.png` — skins and server appearance icon.
 - `manifests/<gen>.json` and `packs/<gen>-<seq>.pack` — snapshots of the world (see [Storage Format](Storage-Format)).
-- `handoff/<id>.json` — handoff candidacies; `p2p/<clientId>.json` — encrypted P2P join requests.
-- `volumes.json` — the extra clouds the world's packs are spread over, if any (see [Several clouds per world](Cloud-Providers#several-clouds-per-world)).
-- `moved.json` — only in a cloud the world was moved away from: where it went, so old invites follow it.
+- `handoff/<id>.json` — handoff candidacies.
+- `p2p/<clientId>.json` — encrypted P2P join requests (fallback signaling via `StorageSignalStore`).
+- `volumes.json` — extra clouds holding overflow packs, if any (see [Several clouds per world](Cloud-Providers#several-clouds-per-world)).
+- `moved.json` — only in a cloud the world was moved away from: points old invites to the new cloud.
+
+In **Google Drive per-friend account mode (`gboxes`)**, these same virtual paths are stored inside a fixed pool of 96 pre-created Drive files indexed by a CAS-protected `dir` file; see [Google Drive](Google-Drive#layout-2-each-friends-own-account-gboxes).
 
 ## A host session
 
@@ -65,7 +66,7 @@ sequenceDiagram
     participant H as Host
     participant C as Cloud folder
     participant G as Guests
-    participant T as ntfy and STUN
+    participant N as Hopline (P2P / relay / ntfy)
 
     H->>C: Claim lease with CAS: epoch + 1, state STARTING
     H->>C: Publish start phase: downloading, confirming, opening
@@ -75,21 +76,30 @@ sequenceDiagram
     H->>H: Apply settings: access, whitelist, difficulty...
     H->>C: Publish routes and heartbeat (state HOSTING)
     G->>C: Read lease: routes and state
-    G->>T: P2P join request (relay, ntfy or cloud) and hole punching
-    G->>H: Connect: direct route or P2P (direct or via relay)
+    G->>N: P2P join request (relay, ntfy, or cloud fallback)
+    G->>H: Connect via Hopline (LAN / UPnP / P2P / relay)
     loop Every 5, 10 or 15 min (world setting)
-        H->>C: Upload changed chunks: new packs, new manifest
+        H->>C: Mirror staging (stable copy check), upload changed chunks & manifest
         H->>C: Commit head with CAS (epoch check)
     end
+    H->>C: Publish startPhase = "closing" before kicking players
     H->>C: Final upload on exit
     H->>C: Release lease (CAS, state IDLE)
 ```
 
-1. **Claim.** The player who starts the world claims the lease before downloading anything, bumping the epoch. While downloading, confirming mods and opening, the claim is kept alive and the start phase is published so guests see what the host is doing.
+1. **Claim.** The player starting the world claims the lease before downloading anything, bumping the epoch. While downloading, confirming mods, and opening, the claim is kept alive and the start phase is published so waiting guests see progress.
 2. **Download.** Only packs missing from the local cache are downloaded; if the local copy is already at the cloud head, the download is skipped.
-3. **Settings.** The host reads `settings.json` and applies it (online/offline mode, whitelist, difficulty, default game mode, PvP, commands for players) before players can join.
-4. **Open and publish.** The world is opened and the host publishes its routes: direct ones (LAN, UPnP), and a P2P offer that names the host's relay. The host stays connected to the closest relay while hosting.
-5. **Play.** A heartbeat refreshes the lease every 30 s. Every 5, 10 or 15 minutes (and immediately when the world session starts) the host uploads changed chunks as new packs plus a new manifest, then commits the new head only if it still holds the lease at the current epoch.
-6. **Exit.** The host uploads the final snapshot, then releases the lease. If players are still online, the [handoff](Lease-and-Handoff) election picks the next host.
+3. **Settings.** The host reads `settings.json` and applies it (online/offline mode, whitelist, difficulty, default game mode, PvP, commands for players) before players join.
+4. **Open and publish.** The world opens and Hopline publishes its routes (LAN, UPnP, and P2P offer with the chosen relay).
+5. **Play.** A heartbeat refreshes the lease every 30 s. Every 5, 10, or 15 minutes (and when the session starts), the host mirrors the world with a stable-copy check, uploads changed chunks as new packs plus a new manifest, and commits the new head only if it still holds the lease at the current epoch.
+6. **Exit.** Before kicking guests, the host marks `startPhase = "closing"` (so guests wait cleanly instead of failing to reconnect), uploads the final snapshot, and releases the lease. If players remain online, the [handoff](Lease-and-Handoff) election picks the next host.
 
-There is no lock on the cloud files other than the lease: compare-and-swap on `lease.json` guarantees that at most one host can move the world forward.
+Compare-and-swap on `lease.json` guarantees that at most one host can advance the world at a time.
+
+## Deep-dive pages
+
+- [Requirements and Compatibility](Requirements-and-Compatibility) — supported versions, Hopline dependency, modpacks, and mod checks
+- [Lease and Handoff](Lease-and-Handoff) — locking, epochs, TTL, crash recovery, and handoff election
+- [Storage Format](Storage-Format) — chunking, packs, manifests, compression, compaction, and GC
+- [Google Drive](Google-Drive) — one-click flow, `drive.file`, broker, `gboxes` layout, Picker, and migration
+- [Connecting](Connecting) & [Hopline wiki](https://github.com/Gnevoo/hopline/wiki) — transports, P2P, relays, and invites

@@ -1,1 +1,1 @@
-PermaLAN · MIT © 2026 Gnevoo
+PermaLAN · MIT © 2026 Gnevoo · [Source](https://github.com/Gnevoo/permalan) · [Hopline wiki](https://github.com/Gnevoo/hopline/wiki) · [Discord](https://discord.gg/bYCJXYBxtj) · [Ko-fi](https://ko-fi.com/lxgnzlz05) · [Report a bug](https://github.com/Gnevoo/permalan/issues)

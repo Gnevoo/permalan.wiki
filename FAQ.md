@@ -1,53 +1,70 @@
+### Why do I need to install Hopline too?
+
+Starting in **PermaLAN 1.3.0**, the connection layer (LAN, UPnP, P2P hole punching, relays, `hop1:` invites, identities, passwords, skins, and `/ping`) moved into a separate required mod, **[Hopline](https://github.com/Gnevoo/hopline)** (`>= 1.0.0`). Install **PermaLAN + Hopline** (+ Fabric API and Fabric Language Kotlin on Fabric, or Kotlin for Forge on NeoForge). If you only want to play while the host is online without cloud storage, you can use Hopline by itself.
+
+### Do my existing 1.2.x worlds and invites keep working in 1.3.0?
+
+Yes. Install Hopline 1.0.0+ next to PermaLAN 1.3.0 — everything saved by 1.2.x (accounts, worlds, bindings, backups, cloud data, and `permalan1:` invites) is kept and read in place. Guest passwords are copied to `hopline/keys` on first launch. Everyone in the group should update to 1.3.0 together.
+
 ### Do I need a server?
 
-No. PermaLAN runs no server of its own and there is nothing to rent: whoever is playing hosts the world in their game, and the world lives in your own cloud storage (Dropbox, Google Drive or an S3-compatible bucket).
+No. There is nothing to rent: whoever is playing hosts the world inside Minecraft, and the world lives in your own cloud storage (Google Drive, Dropbox, or an S3-compatible bucket).
+
+### Which Google Drive mode should I pick?
+
+- **One click (`gdrive`, recommended):** Fastest setup (~1 min); only you sign in to Google. Good for trusted friends.
+- **Each friend's own account (`gboxes`, most secure):** Invites carry **no token or password**. You add/remove friends by Google e-mail, and each friend runs a one-time Google Picker step.
+- **Apps Script (`gscript`, advanced):** Use your own deployed Apps Script web app if you do not want to use PermaLAN's sign-in broker at all.
+
+See [Google Drive](Google-Drive) for the full comparison.
 
 ### What if two people open the world at the same time?
 
-Only one can become host. Both try to claim the lease with a compare-and-swap write; exactly one wins. The other sees that a host is starting (downloading, confirming or opening), waits, and connects to it once its routes are published.
-
-### What if the host crashes?
-
-Its heartbeats stop, so its lease expires after the TTL of 120 seconds and another player can claim the world with a new epoch. Changes made after the last upload are not in the cloud. If the crashed host comes back after someone else took over, it is told "Another player took over the world" and can click **Join again** to join with the good version; its old copy can not overwrite the world.
-
-### Does it work with cracked (non-premium) accounts?
-
-Yes. The default access setting is **Premium and non-premium** (offline mode), so players without an official account can join. Because anyone can then use any name, turn on the whitelist or player passwords. Offline accounts keep their inventory, and each player keeps one identity per world.
-
-### Which mods must match?
-
-All players need PermaLAN and the world's mods. Before joining, your mod list is compared with the world's:
-
-- A mod the world uses that you lack blocks joining (and opening the world, since that would delete its blocks).
-- A different version of a world mod warns you; you can continue anyway.
-- An extra content mod warns you when you are about to host, because from then on everyone needs it.
-
-Purely visual or optional mods (Sodium, Iris, Mod Menu, Lithium…) do not count.
-
-### How much cloud space does it need?
-
-Only changed chunks are uploaded, identical chunks are stored once, and old snapshots are pruned automatically (the newest one of each hour for 48 hours and of each day for 14 days). Distant Horizons LOD files are never uploaded. Your provider's limits and the free space left are shown in the **PermaLAN** panel. If one account runs short, [add another cloud](Cloud-Providers#several-clouds-per-world) to the world.
-
-### My friend and I can't connect directly. Can we still play?
-
-Yes. When hole punching can't get through your networks, PermaLAN plays through an encrypted relay and keeps trying to switch to a direct path. The relay is a bit slower when loading new terrain. See [Connecting](Connecting#the-relay-fallback).
-
-### Can I go back to an older version of the world?
-
-There is no screen to load an old cloud snapshot. The mod does keep older snapshots in the cloud for a while (see previous answer), and when a download replaces your local world, the previous local copy goes to **PermaLAN backups**, where you can recover it as a Singleplayer world. See [Backups](Backups).
-
-### Does it work with Simple Voice Chat?
-
-Yes, on every connection path. Install Simple Voice Chat on the host and on every guest who wants voice. When the host has it, PermaLAN carries the voice packets inside the encrypted P2P session (direct or through the relay), and over UPnP it also opens the voice UDP port on the router. Nothing to configure.
-
-### Does it work with Distant Horizons?
-
-Yes. Distant Horizons LOD cache files are not uploaded to the cloud: they stay local and are left out of every snapshot.
+Only one can become host. Both try to claim `lease.json` with a compare-and-swap write; exactly one wins. The other waits while the host starts (downloading, confirming mods, opening) and connects once routes are published.
 
 ### What happens when the host leaves?
 
-The host uploads the final snapshot and releases the lease. Players still online are asked **Do you want to keep playing?**; those who say yes enter a draw and one becomes the new host (preferred hosts first, otherwise random). If nobody says yes, the world stays saved in the cloud until someone joins again with the invite.
+The host marks the lease as `closing` before kicking players (so guests wait cleanly instead of failing to reconnect), uploads the final snapshot, and releases the lease. Players still online see **Do you want to keep playing?**; those who say yes enter an election (preferred hosts first, otherwise random) and one becomes the new host. Since 1.3.0, if someone else already claimed the world first, the candidate joins them silently without false "you are the new host" messages. If nobody continues, the world stays safely saved in the cloud until someone joins again.
+
+### What if the host crashes?
+
+Its heartbeats stop, so the lease expires after **120 seconds**, and another player can claim the world with a new epoch. Changes made after the last successful upload are not in the cloud. If the old host comes back after someone else took over, it sees **You are no longer this world's master** and cannot overwrite the newer world.
+
+### Does it work with non-premium (cracked) accounts?
+
+Yes. The default access setting is **Premium and non-premium** (offline mode). Enable the **whitelist** or **player passwords** (managed by Hopline) so nobody else can use your name. Each player keeps one stable identity and inventory per world.
+
+### Which mods must match?
+
+All players need PermaLAN, Hopline, and the world's content mods. Before joining or hosting, your mod list is compared with `mods.json`:
+
+- **Missing world mod:** blocks joining and blocks hosting (so its blocks and items are not deleted).
+- **Different version:** warns, and lets you continue anyway.
+- **Extra content mod when hosting:** warns, because from then on everyone will need it.
+
+Since 1.3.0, **client-side mods** (minimaps, shaders, HUD mods, etc.) are automatically detected from Fabric (`environment: client`) and NeoForge (`displayTest`) in addition to the built-in list, and are never counted as mismatches. See [Requirements and Compatibility](Requirements-and-Compatibility#how-the-mod-list-check-works).
+
+### Can I turn a permanent world back into a normal singleplayer world?
+
+Yes. Leave the world, then go to **Hopline settings → PermaLAN → Permanent worlds…** and click **Stop being permanent…**. It checks that nobody else is hosting, optionally downloads the latest version and optionally deletes the cloud copy, and returns the world to Singleplayer.
+
+### How much cloud space does it need?
+
+Only changed chunks are uploaded, identical chunks are stored once, compressible loose files are deflate-compressed by default, and old snapshots are pruned automatically (newest per hour for 48 h, newest per UTC day for 14 days). Distant Horizons LOD files are excluded. If one account runs low on space, [add another cloud](Cloud-Providers#several-clouds-per-world).
+
+### My friend and I can't connect directly. Can we still play?
+
+Yes. When direct LAN, UPnP, and UDP hole punching cannot connect, **Hopline** plays through an encrypted iroh-compatible relay and keeps trying to upgrade back to a direct path. Details on the [Hopline wiki](https://github.com/Gnevoo/hopline/wiki).
+
+### Can I go back to an older version of the world?
+
+There is no in-game browser to load an old cloud snapshot. Older snapshots stay in the cloud under the retention policy, and whenever a cloud download replaces your local copy (or saves unsynced progress, or before removing mods), the previous copy goes to **PermaLAN backups**, where you can recover it as a Singleplayer world. See [Backups](Backups).
+
+### Does it work with Simple Voice Chat and Distant Horizons?
+
+- **Simple Voice Chat:** Yes, via **Hopline** (experimental over P2P in Hopline 1.0; UPnP opens the voice UDP port). Install it on the host and every guest who wants voice.
+- **Distant Horizons:** Yes; LOD cache files (`DistantHorizons.sqlite*`) are kept local and never uploaded.
 
 ### I forgot my player password. What now?
 
-There is no way to recover it in the game. Ask the world's host to reset it from the world settings; the next time you join, you will be asked to create a new one. Player passwords can also be turned off in the world settings.
+Passwords never leave your PC, so they cannot be recovered. Ask the current host to reset it from **Esc → PermaLAN → World settings → Access → Reset a player's password…**; you will be prompted to pick a new one on your next join.
