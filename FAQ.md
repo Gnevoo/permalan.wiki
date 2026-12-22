@@ -1,10 +1,12 @@
-### Why do I need to install Hopline too?
+### Do I need to install Hopline too?
 
-Starting in **PermaLAN 1.3.0**, the connection layer (LAN, UPnP, P2P hole punching, relays, `hop1:` invites, identities, passwords, skins, and `/ping`) moved into a separate required mod, **[Hopline](https://github.com/Gnevoo/hopline)** (`>= 1.0.0`). Install **PermaLAN + Hopline** (+ Fabric API and Fabric Language Kotlin on Fabric, Kotlin for Forge on NeoForge, or Kotlin for Forge 4.13.0+ on Forge 1.20.1). If you only want to play while the host is online without cloud storage, you can use Hopline by itself.
+No. Since **PermaLAN 1.3.3**, Hopline comes inside the PermaLAN jar. If you also have Hopline in your `mods` folder there is no conflict: only that one is loaded, so keep it up to date or remove it. In 1.3.0, 1.3.1 and 1.3.2 it has to be installed separately.
 
-### Do my existing 1.2.x worlds and invites keep working in 1.3.0?
+Hopline is the connection layer (LAN, UPnP, P2P hole punching, relays, `hop1:` invites, identities, passwords, skins, and `/ping`), kept in its own mod, **[Hopline](https://github.com/Gnevoo/hopline)**. Install **PermaLAN** (+ Fabric API and Fabric Language Kotlin on Fabric, Kotlin for Forge on NeoForge, or Kotlin for Forge 4.13.0+ on Forge 1.20.1). If you only want to play while the host is online without cloud storage, you can install Hopline by itself.
 
-Yes. Install Hopline 1.0.0+ next to PermaLAN 1.3.0 — everything saved by 1.2.x (accounts, worlds, bindings, backups, cloud data, and `permalan1:` invites) is kept and read in place. Guest passwords are copied to `hopline/keys` on first launch. Everyone in the group should update to 1.3.0 together.
+### Do my existing 1.2.x worlds and invites keep working in 1.3.x?
+
+Yes. Replace the PermaLAN jar with 1.3.3 or newer, nothing else to install — everything saved by 1.2.x (accounts, worlds, bindings, backups, cloud data, and `permalan1:` invites) is kept and read in place. Guest passwords are copied to `hopline/keys` on first launch. Everyone in the group should update together.
 
 ### Do I need a server?
 
@@ -36,7 +38,7 @@ Yes. The default access setting is **Premium and non-premium** (offline mode). E
 
 ### Which mods must match?
 
-All players need PermaLAN, Hopline, and the world's content mods. Before joining or hosting, your mod list is compared with `mods.json`:
+All players need PermaLAN and the world's content mods. Before joining or hosting, your mod list is compared with `mods.json`:
 
 - **Missing world mod:** blocks joining and blocks hosting (so its blocks and items are not deleted).
 - **Different version:** warns, and lets you continue anyway.

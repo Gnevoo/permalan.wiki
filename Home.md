@@ -1,8 +1,8 @@
 # PermaLAN
 
-**PermaLAN** is a Minecraft mod (version **1.3.1**) for **Fabric**, **NeoForge**, and **Forge** (1.20.1 only) that turns a singleplayer world into a permanent world your friends can join at any time. The world is stored in your own cloud — **Google Drive** (one-click sign-in, per-friend accounts, or your own Apps Script bridge), **Dropbox**, or any **S3-compatible** bucket such as Cloudflare R2 — or spread over several of them, and it is hosted by whoever is playing at that moment. When the host leaves, the world is saved to the cloud and another online player takes over. Friends never exchange IPs: they join with a single invite code starting with `permalan1:`.
+**PermaLAN** is a Minecraft mod (version **1.3.3**) for **Fabric**, **NeoForge**, and **Forge** (1.20.1 only) that turns a singleplayer world into a permanent world your friends can join at any time. The world is stored in your own cloud — **Google Drive** (one-click sign-in, per-friend accounts, or your own Apps Script bridge), **Dropbox**, or any **S3-compatible** bucket such as Cloudflare R2 — or spread over several of them, and it is hosted by whoever is playing at that moment. When the host leaves, the world is saved to the cloud and another online player takes over. Friends never exchange IPs: they join with a single invite code starting with `permalan1:`.
 
-Since **1.3.0**, the connection layer (LAN, UPnP, P2P hole punching, encrypted relays, `hop1:` invites, identities, passwords, and skins) lives in a separate required mod, **[Hopline](https://github.com/Gnevoo/hopline)** (`>= 1.0.0`). Install **PermaLAN + Hopline** (+ Fabric API and Fabric Language Kotlin on Fabric, Kotlin for Forge on NeoForge, or Kotlin for Forge 4.13.0+ on Forge 1.20.1). See [Requirements and Compatibility](Requirements-and-Compatibility) for supported Minecraft versions and modpack notes.
+Since **1.3.0**, the connection layer (LAN, UPnP, P2P hole punching, encrypted relays, `hop1:` invites, identities, passwords, and skins) lives in its own mod, **[Hopline](https://github.com/Gnevoo/hopline)**. Since **1.3.3** it comes inside the PermaLAN jar, so you only install **PermaLAN** (+ Fabric API and Fabric Language Kotlin on Fabric, Kotlin for Forge on NeoForge, or Kotlin for Forge 4.13.0+ on Forge 1.20.1). See [Requirements and Compatibility](Requirements-and-Compatibility) for supported Minecraft versions and modpack notes.
 
 ## How a session looks
 
@@ -31,7 +31,7 @@ PermaLAN separates **cloud persistence and host coordination** (in PermaLAN) fro
 
 | Page | What it covers |
 |---|---|
-| [Getting Started](Getting-Started) | Install PermaLAN + Hopline, upgrade from 1.2.x, make a world permanent, connect a cloud, and invite friends |
+| [Getting Started](Getting-Started) | Install PermaLAN, upgrade from 1.2.x, make a world permanent, connect a cloud, and invite friends |
 | [Requirements and Compatibility](Requirements-and-Compatibility) | Loaders, Minecraft/Java versions, required mods, modpack mirroring, torn-region fix, and how the mod check works |
 | [Cloud Providers](Cloud-Providers) | Google Drive, Dropbox, and S3/R2 at a glance, several clouds per world, and moving a world |
 | [Google Drive](Google-Drive) | Detailed guide to one-click sign-in, per-friend Google accounts, the broker, Drive layout, sharing/Picker, revocation, and Apps Script migration |

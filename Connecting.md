@@ -1,4 +1,4 @@
-Since **PermaLAN 1.3.0**, all player-to-host networking lives in the separate required mod **[Hopline](https://github.com/Gnevoo/hopline)** (`>= 1.0.0`). PermaLAN handles **choosing who hosts** via the cloud lease; Hopline handles **connecting you to that host**.
+Since **PermaLAN 1.3.0**, all player-to-host networking lives in its own mod, **[Hopline](https://github.com/Gnevoo/hopline)**, which comes inside the PermaLAN jar since 1.3.3. PermaLAN handles **choosing who hosts** via the cloud lease; Hopline handles **connecting you to that host**.
 
 For deep networking details (LAN, UPnP, UDP hole punching, KCP/SecureChannel, iroh-compatible relays, ntfy signaling, `hop1:` invites, skins, `/ping`, and voice chat), see the **[Hopline wiki](https://github.com/Gnevoo/hopline/wiki)**.
 

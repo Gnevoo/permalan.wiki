@@ -1,4 +1,4 @@
-PermaLAN **1.3.0** is a **client-side only** mod: only the players need it (it works with the vanilla integrated server). Since 1.3.0, the connection layer moved to a separate required mod, **[Hopline](https://github.com/Gnevoo/hopline)**.
+PermaLAN is a **client-side only** mod: only the players need it (it works with the vanilla integrated server). Its connection layer is a separate mod, **[Hopline](https://github.com/Gnevoo/hopline)**, which comes inside the PermaLAN jar since 1.3.3.
 
 ## Supported Minecraft versions
 
@@ -18,13 +18,13 @@ The Minecraft launcher normally supplies the required Java version.
 
 | Loader | Requirements |
 |---|---|
-| **Fabric** | Fabric Loader **0.16.0 or newer**, **Fabric API**, **Fabric Language Kotlin**, and **Hopline 1.0.0 or newer** |
-| **NeoForge** | **Kotlin for Forge** (`[5,)`) and **Hopline 1.0.0 or newer** (`[1.0.0,2)`) |
-| **Forge (1.20.1)** | **Kotlin for Forge 4.13.0 or newer** and **Hopline 1.1.1 or newer** (`[1.1.1,2)`) |
+| **Fabric** | Fabric Loader **0.16.0 or newer**, **Fabric API**, and **Fabric Language Kotlin** |
+| **NeoForge** | **Kotlin for Forge** (`[5,)`) |
+| **Forge (1.20.1)** | **Kotlin for Forge 4.13.0 or newer** |
 
-If Hopline is missing, the loader shows its standard missing-dependency screen before launching the game. Download Hopline from [Modrinth](https://modrinth.com/mod/hopline) or [GitHub Releases](https://github.com/Gnevoo/hopline/releases).
+You don't need to install Hopline separately. If you also have Hopline in your `mods` folder there is no conflict: only that one is loaded, so keep it up to date or remove it. A separate Hopline must be 1.0.0 or newer (1.1.1 or newer on Forge 1.20.1); 1.1.1 is recommended. PermaLAN 1.3.0 to 1.3.2 don't include it: there, install it from [GitHub Releases](https://github.com/Gnevoo/hopline/releases).
 
-Every player in the group needs PermaLAN 1.3.0 + Hopline 1.0.0+ and the same world mods. Everyone should upgrade together so everyone supports the current relays and cloud options.
+Every player in the group needs PermaLAN (1.3.3 or newer recommended) and the same world mods. Everyone should upgrade together so everyone supports the current relays and cloud options.
 
 ## Cloud storage requirements
 
