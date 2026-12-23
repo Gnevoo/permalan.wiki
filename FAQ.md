@@ -62,9 +62,9 @@ Yes. When direct LAN, UPnP, and UDP hole punching cannot connect, **Hopline** pl
 
 There is no in-game browser to load an old cloud snapshot. Older snapshots stay in the cloud under the retention policy, and whenever a cloud download replaces your local copy (or saves unsynced progress, or before removing mods), the previous copy goes to **PermaLAN backups**, where you can recover it as a Singleplayer world. See [Backups](Backups).
 
-### Does it work with Simple Voice Chat and Distant Horizons?
+### Does it work with voice chat and Distant Horizons?
 
-- **Simple Voice Chat:** Yes, via **Hopline** (experimental over P2P in Hopline 1.0; UPnP opens the voice UDP port). Install it on the host and every guest who wants voice.
+- **Voice chat:** Yes. **Hopline** 1.1.0 or newer supports Simple Voice Chat and Plasmo Voice on every connection path. Install the same voice mod on the host and every guest who wants to talk.
 - **Distant Horizons:** Yes; LOD cache files (`DistantHorizons.sqlite*`) are kept local and never uploaded.
 
 ### I forgot my player password. What now?

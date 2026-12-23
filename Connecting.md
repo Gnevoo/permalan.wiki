@@ -29,7 +29,7 @@ Hopline tries these automatically, fastest first:
 | # | Route | Summary |
 |---|---|---|
 | 1 | **Same network (LAN)** | Direct connection when host and guest share a local network. |
-| 2 | **Router port mapping (UPnP)** | Opens a port on the host's router (and the Simple Voice Chat UDP port). |
+| 2 | **Router port mapping (UPnP)** | Opens a port on the host's router (and the UDP ports of Simple Voice Chat and Plasmo Voice). |
 | 3 | **Direct peer-to-peer (P2P)** | UDP hole punching (STUN) with KCP reliable transport and an end-to-end encrypted SecureChannel. |
 | 4 | **Encrypted relay fallback** | Relays compatible with iroh (n0's four public relays plus PermaLAN/Hopline's built-in Heroku relays in Europe and the US). Everything remains end-to-end encrypted; Hopline keeps trying to upgrade back to a direct path. |
 
