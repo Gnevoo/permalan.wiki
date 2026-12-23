@@ -1,6 +1,6 @@
 ## Requirements (summary)
 
-- **PermaLAN** and **[Hopline](https://github.com/Gnevoo/hopline)** 1.1.1
+- **PermaLAN** and **[Hopline](https://github.com/Gnevoo/hopline)** 1.1.2 or newer
 - **Fabric:** Minecraft 1.20.1, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, or 26.4.1 — Fabric Loader `>= 0.16.0`, Fabric API, and Fabric Language Kotlin
 - **NeoForge:** Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, or 26.3 — Kotlin for Forge
 - **Forge (1.20.1):** Kotlin for Forge 4.13.0 or newer

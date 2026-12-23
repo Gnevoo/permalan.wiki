@@ -20,9 +20,9 @@ The Minecraft launcher normally supplies the required Java version.
 |---|---|
 | **Fabric** | Fabric Loader **0.16.0 or newer**, **Fabric API**, **Fabric Language Kotlin**, and **Hopline** |
 | **NeoForge** | **Kotlin for Forge** (`[5,)`) and **Hopline** |
-| **Forge (1.20.1)** | **Kotlin for Forge 4.13.0 or newer** and **Hopline 1.1.1 or newer** |
+| **Forge (1.20.1)** | **Kotlin for Forge 4.13.0 or newer** and **Hopline** |
 
-Hopline is a separate required mod: 1.0.0 or newer (1.1.1 or newer on Forge 1.20.1); **1.1.1 is recommended**. Get it from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hopline), [Modrinth](https://modrinth.com/mod/hopline) or [GitHub Releases](https://github.com/Gnevoo/hopline/releases). Only PermaLAN 1.3.3 and 1.3.4 had it inside the jar: if you update from one of them, install Hopline too.
+Hopline is a separate required mod: PermaLAN 1.3.6 needs **1.1.2 or newer**. Get it from [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hopline), [Modrinth](https://modrinth.com/mod/hopline) or [GitHub Releases](https://github.com/Gnevoo/hopline/releases). Only PermaLAN 1.3.3 and 1.3.4 had it inside the jar: if you update from one of them, install Hopline too.
 
 Every player in the group needs PermaLAN (1.3.3 or newer recommended) and the same world mods. Everyone should upgrade together so everyone supports the current relays and cloud options.
 
