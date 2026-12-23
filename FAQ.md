@@ -44,7 +44,7 @@ All players need PermaLAN and the world's content mods. Before joining or hostin
 - **Different version:** warns, and lets you continue anyway.
 - **Extra content mod when hosting:** warns, because from then on everyone will need it.
 
-Since 1.3.0, **client-side mods** (minimaps, shaders, HUD mods, etc.) are automatically detected from Fabric (`environment: client`), NeoForge (`displayTest`), and Forge 1.20.1 (`displayTest`) in addition to the built-in list, and are never counted as mismatches. See [Requirements and Compatibility](Requirements-and-Compatibility#how-the-mod-list-check-works).
+Since 1.3.0, **client-side mods** (minimaps, shaders, HUD mods, etc.) are automatically detected from Fabric (`environment: client`), NeoForge (`displayTest`), and Forge 1.20.1 (`displayTest`) in addition to the built-in list, and are never counted as mismatches. Since 1.3.5, **libraries** (Fabric API, Kotlin, Architectury…) and mods bundled inside others don't count either, an accepted difference is not asked again, and you can leave out other mods in [Ignored mods](World-Settings#ignored-mods). See [Requirements and Compatibility](Requirements-and-Compatibility#how-the-mod-list-check-works).
 
 ### Can I turn a permanent world back into a normal singleplayer world?
 

@@ -1,6 +1,6 @@
 ## Requirements (summary)
 
-- **PermaLAN 1.3.3** or newer (Hopline comes inside the jar)
+- **PermaLAN** and **[Hopline](https://github.com/Gnevoo/hopline)** 1.1.1
 - **Fabric:** Minecraft 1.20.1, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, or 26.4.1 — Fabric Loader `>= 0.16.0`, Fabric API, and Fabric Language Kotlin
 - **NeoForge:** Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, or 26.3 — Kotlin for Forge
 - **Forge (1.20.1):** Kotlin for Forge 4.13.0 or newer
@@ -9,17 +9,17 @@
 
 Full details and modpack notes: [Requirements and Compatibility](Requirements-and-Compatibility).
 
-## 1. Install PermaLAN
+## 1. Install PermaLAN and Hopline
 
 1. Install Fabric, NeoForge, or Forge (1.20.1 only) for your Minecraft version.
 2. Put the PermaLAN `.jar` in your Minecraft `mods` folder (along with Fabric API + Fabric Language Kotlin on Fabric, Kotlin for Forge on NeoForge, or Kotlin for Forge 4.13.0+ on Forge 1.20.1):
    - [Modrinth](https://modrinth.com/mod/permalan) · [CurseForge](https://www.curseforge.com/minecraft/mc-mods/permalan) · [GitHub Releases](https://github.com/Gnevoo/permalan/releases)
 
-Hopline, the connection layer, comes inside the PermaLAN jar since 1.3.3. If you also have Hopline in `mods` there is no conflict: only that one is loaded, so keep it up to date or remove it.
+3. Put the **Hopline** `.jar` for the same loader and Minecraft version in `mods` too: [CurseForge](https://www.curseforge.com/minecraft/mc-mods/hopline) · [Modrinth](https://modrinth.com/mod/hopline) · [GitHub Releases](https://github.com/Gnevoo/hopline/releases). It is the connection layer and PermaLAN does not start without it (only 1.3.3 and 1.3.4 had it inside the jar).
 
 ### Upgrading from 1.2.x
 
-Replace the PermaLAN jar with 1.3.3 or newer; nothing else to install. Everything saved by 1.2.x is kept and read in place: accounts, worlds and bindings, backups, cloud data, and existing `permalan1:` invites in your server list. Guest passwords are copied to `hopline/keys` on first launch, so keep the old `permalan/` folder. Everyone in the group should update together (older versions cannot use the new US relay).
+Replace the PermaLAN jar and add Hopline. Everything saved by 1.2.x is kept and read in place: accounts, worlds and bindings, backups, cloud data, and existing `permalan1:` invites in your server list. Guest passwords are copied to `hopline/keys` on first launch, so keep the old `permalan/` folder. Everyone in the group should update together (older versions cannot use the new US relay).
 
 ## 2. Make your world permanent
 

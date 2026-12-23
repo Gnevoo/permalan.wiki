@@ -18,6 +18,15 @@ Open world settings from **Esc → PermaLAN → World settings** (`/permalan sta
 | **Starting game mode** | Survival | Survival, Creative, Adventure, or Spectator for players joining for the first time. |
 | **PvP** | On | Whether players can hurt each other. |
 | **Commands for everyone** | Off | Lets every player use commands (cheats), not just the host. |
+| **Ignored mods** | 0 | Opens the list of mods that are not checked in this world (1.3.5). |
+
+### Ignored mods
+
+PermaLAN compares the mods of whoever joins or opens the world with the world's. If one of yours does not need to match, press **Ignore** next to it, then **Done** and **Save**. **Check** compares it again.
+
+- Libraries, client-side mods, and mods bundled inside others are not in the list: they are never compared.
+- **⚠ Changes the world** marks mods that add blocks, items, creatures, or terrain (PermaLAN looks inside the mod's files). **⚠ Not installed** marks mods of the world that you don't have, so it can't tell.
+- You can ignore a marked mod too, after a confirmation. Do it only if you are certain: if someone opens the world without a mod that adds content, that content is **deleted forever**, including what is in chests and inventories.
 
 ## Skins tab
 
