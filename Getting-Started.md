@@ -2,7 +2,7 @@
 
 - **PermaLAN** and **[Hopline](https://github.com/Gnevoo/hopline)** 1.1.2 or newer
 - **Fabric:** Minecraft 1.20.1, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, or 26.4.1 — Fabric Loader `>= 0.16.0`, Fabric API, and Fabric Language Kotlin
-- **NeoForge:** Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, or 26.3 — Kotlin for Forge
+- **NeoForge:** Minecraft 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3, or 26.4.1 — Kotlin for Forge (26.4.1 also needs Hopline 1.2.1 and NeoForge 26.4.1.5-beta or newer)
 - **Forge (1.20.1):** Kotlin for Forge 4.13.0 or newer
 - **Java:** 17 (1.20.1), 21 (1.21.x), or 25 (26.x)
 - A cloud account: **Google Drive** (one-click, per-friend accounts, or Apps Script), **Dropbox**, or an **S3-compatible** bucket (Cloudflare R2, Backblaze B2, MinIO…)

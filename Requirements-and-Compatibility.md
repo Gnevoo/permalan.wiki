@@ -10,7 +10,7 @@ PermaLAN is a **client-side only** mod: only the players need it (it works with 
 | 26.1.2 | Yes | Yes | — | Java 25 |
 | 26.2 | Yes | Yes | — | Java 25 |
 | 26.3 | Yes | Yes | — | Java 25 |
-| 26.4.1 | Yes | — | — | Java 25 |
+| 26.4.1 | Yes | Yes (NeoForge beta) | — | Java 25 |
 
 The Minecraft launcher normally supplies the required Java version.
 
